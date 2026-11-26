@@ -430,6 +430,27 @@ function pintarMetodo() {
   <p class="nota">Datos generados el ${D.meta.generado}. Todo el análisis se reproduce con <code>python run_pipeline.py</code>.</p>`;
 }
 
+// ------------------------------------------------------------------ tema claro / oscuro
+const oscuroSistema = window.matchMedia("(prefers-color-scheme: dark)");
+const temaActual = () => document.documentElement.dataset.theme || (oscuroSistema.matches ? "dark" : "light");
+function pintarBotonTema() {
+  const oscuro = temaActual() === "dark";
+  $("boton-tema").textContent = oscuro ? "☀ Modo claro" : "☾ Modo oscuro";
+  $("boton-tema").setAttribute("aria-pressed", String(oscuro));
+}
+function repintarTodo() {  // los gráficos leen los colores del tema al dibujarse
+  pintarFuturo(); pintarFrente(); pintarJuego();
+  activar((location.hash || "#diagnostico").slice(1));
+}
+$("boton-tema").addEventListener("click", () => {
+  const nuevo = temaActual() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = nuevo;
+  try { localStorage.setItem("tema", nuevo); } catch (e) { /* sin almacenamiento: el tema dura la sesión */ }
+  pintarBotonTema(); repintarTodo();
+});
+oscuroSistema.addEventListener("change", () => { if (!document.documentElement.dataset.theme) { pintarBotonTema(); repintarTodo(); } });
+pintarBotonTema();
+
 // ------------------------------------------------------------------ pestañas e inicio
 function activar(tab) {
   document.querySelectorAll(".pestanas button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));

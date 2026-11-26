@@ -6,9 +6,11 @@
 <title>Cuida2Cerca · Cuidados cerca de casa en la Comunidad de Madrid</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
+<script>try { const t = localStorage.getItem("tema"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
 <header class="cabecera">
+  <button type="button" id="boton-tema" class="boton-tema" aria-label="Cambiar entre modo claro y oscuro"></button>
   <div>
     <h1>Cuida2Cerca</h1>
     <p class="subtitulo">Dónde faltan plazas de centro de día para personas mayores, cómo crecerá la necesidad, dónde abrirlas y cómo repartir su coste entre municipios.</p>

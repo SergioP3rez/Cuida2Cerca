@@ -6,8 +6,9 @@
   --div-neg2: #a8302f; --div-neg1: #f2a9a5; --div-mid: #e4e2dd; --div-pos1: #86b6ef; --div-pos2: #1c5cab;
   --grid: #e8e6e1; --acento: #2a78d6;
 }
+/* Modo oscuro: el del sistema, salvo que el usuario elija otro con el botón (atributo data-theme en <html>) */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --surface-0: #121211; --surface-1: #1a1a19; --borde: #2e2e2c;
     --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #9a998f;
@@ -16,9 +17,17 @@
     --grid: #2c2c2a; --acento: #3987e5;
   }
 }
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-0: #121211; --surface-1: #1a1a19; --borde: #2e2e2c;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #9a998f;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70;
+    --div-neg2: #e66767; --div-neg1: #8a3a38; --div-mid: #383835; --div-pos1: #1c5cab; --div-pos2: #6da7ec;
+    --grid: #2c2c2a; --acento: #3987e5;
+}
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--surface-0); color: var(--text-primary); line-height: 1.45; }
-.cabecera { padding: 20px 28px 0; background: var(--surface-1); border-bottom: 1px solid var(--borde); }
+.cabecera { padding: 20px 28px 0; background: var(--surface-1); border-bottom: 1px solid var(--borde); position: relative; }
 h1 { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
 .subtitulo { margin: 4px 0 14px; color: var(--text-secondary); max-width: 900px; }
 .pestanas { display: flex; gap: 4px; flex-wrap: wrap; }
@@ -91,3 +100,10 @@ section > .tabla { display: block; overflow-x: auto; }
   .lateral, .grafico { padding: 12px; }
   .texto { padding: 14px; }
 }
+
+/* botón de tema */
+.boton-tema { position: absolute; top: 18px; right: 28px; display: flex; align-items: center; gap: 6px; font: inherit; font-size: 13px;
+  color: var(--text-secondary); background: var(--surface-0); border: 1px solid var(--borde); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.boton-tema:hover { color: var(--text-primary); }
+.boton-tema:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+@media (max-width: 700px) { .boton-tema { top: 12px; right: 14px; } h1 { padding-right: 120px; } }
